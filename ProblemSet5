@@ -1,0 +1,82 @@
+package edu.monmouth.problemset5;
+
+import edu.monmouth.campusvehicle.*;
+import java.time.LocalDate;
+
+public class ProblemSet5 {
+    public static void main(String[] args) {
+
+
+        // make an array for 6 vehicles.
+        CampusVehicle[] vehicles = new CampusVehicle[CampusVehicleConstants.NUM_VEHICLES];
+
+
+        // starter objects.
+        ElectricGolfCart golfCart1 = new ElectricGolfCart(90, "muGolf Cart 1", "University Bluffs", true, Color.BLACK);
+
+        ElectricGolfCart golfCart2 = new ElectricGolfCart(80, "muGolf Cart 2", "Library", true, Color.GREEN);
+
+        ElectricGolfCart golfCart3 = new ElectricGolfCart(15, "muGolf Cart 3", "Library", true, Color.GREEN);
+
+        MaintenanceTruck maintenanceTruck1 = new MaintenanceTruck(LocalDate.now(), "muTruck 1", "Laurel Hall", true, Color.WHITE);
+
+        MaintenanceTruck maintenanceTruck2 = new MaintenanceTruck(LocalDate.of(2026, 9, 1), "muTruck 2", "Laurel Hall", true, Color.WHITE);
+
+        MaintenanceTruck maintenanceTruck3 = new MaintenanceTruck(LocalDate.of(2026, 11, 9), "muTruck 3", "Laurel Hall", true, Color.WHITE);
+
+
+        // put vehicles in array.
+        vehicles[0] = golfCart1;
+        vehicles[1] = golfCart2;
+        vehicles[2] = golfCart3;
+        vehicles[3] = maintenanceTruck1;
+        vehicles[4] = maintenanceTruck2;
+        vehicles[5] = maintenanceTruck3;
+
+
+        // print all vehicles.
+        System.out.println("--- All Campus Vehicles ---");
+
+        for (int i = 0; i < vehicles.length; i++) {
+            System.out.println(vehicles[i]);
+        }
+
+
+        // try to check out each vehicle.
+        for (int i = 0; i < vehicles.length; i++) {
+            vehicles[i].checkOut();
+        }
+
+
+        // check availability, fix if still true, and try again.
+        System.out.println("\n--- Checking Availability After First Checkout ---");
+
+        for (int i = 0; i < vehicles.length; i++) {
+
+            System.out.println(vehicles[i].getId() + " isAvailable: " + vehicles[i].isAvailable());
+
+            // still true means checkout did not work.
+            if (vehicles[i].isAvailable()) {
+
+                // update check-up date to today for truck.
+                if (vehicles[i] instanceof MaintenanceTruck) {
+                    MaintenanceTruck truck = (MaintenanceTruck) vehicles[i];
+                    truck.setLastCheckUp(LocalDate.now());
+                }
+
+                // charge battery to 90 for golf cart.
+                if (vehicles[i] instanceof ElectricGolfCart) {
+                    ElectricGolfCart cart = (ElectricGolfCart) vehicles[i];
+                    cart.setBatteryLevel(CampusVehicleConstants.FULL_BATTERY);
+                }
+
+                // try checkout again.
+                vehicles[i].checkOut();
+
+                System.out.println("After update, " + vehicles[i].getId() + " isAvailable: " + vehicles[i].isAvailable());
+            }
+        }
+
+
+    }
+}
